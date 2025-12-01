@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Akhir Semester Matematika Kelas X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 3px solid #4a6491;
+        }
+
+        .timer {
+            background-color: #4a6491;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            text-align: center;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .login-box h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .login-box p {
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .g-signin2 {
+            margin: 20px 0;
+        }
+
+        .exam-container {
+            display: none;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #4a6491;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 4px solid #4a6491;
+            background-color: #f9fafc;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .question-number {
+            display: inline-block;
+            background-color: #4a6491;
+            color: white;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .options {
+            margin-left: 40px;
+        }
+
+        .option {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #f0f4ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .essay-question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .essay-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4a6491;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a5479;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #4a6491;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .answered {
+            background-color: #28a745;
+        }
+
+        .unanswered {
+            background-color: #dc3545;
+        }
+
+        .question-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .instructions {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .instructions h3 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+            
+            .options {
+                margin-left: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timer {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman Login -->
+        <div id="loginPage" class="login-container">
+            <div class="login-box">
+                <h2>Asesmen Akhir Semester</h2>
+                <p>Mata Pelajaran: Matematika Kelas X</p>
+                <p>Silakan login dengan akun Google untuk mengikuti asesmen.</p>
+                
+                <div class="g-signin2" data-onsuccess="onSignIn"></div>
+                
+                <div class="instructions">
+                    <h3>Petunjuk:</h3>
+                    <ul>
+                        <li>Waktu pengerjaan: 120 menit</li>
+                        <li>Soal terdiri dari 30 pilihan ganda dan 5 uraian</li>
+                        <li>Jawaban akan otomatis tersimpan</li>
+                        <li>Pastikan koneksi internet stabil selama mengerjakan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Halaman Ujian (Awalnya Tersembunyi) -->
+        <div id="examPage" class="exam-container">
+            <header>
+                <h1>Asesmen Akhir Semester Matematika</h1>
+                <p>Kelas X - Bab 1: Eksponen & Bab 2: Barisan dan Deret</p>
+            </header>
+            
+            <div class="user-info">
+                <div class="user-details">
+                    <img id="userAvatar" class="user-avatar" src="" alt="Foto Profil">
+                    <div>
+                        <h3 id="userName"></h3>
+                        <p id="userEmail"></p>
+                    </div>
+                </div>
+                <div class="timer" id="timer">Waktu: 120:00</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="progress-text" id="progressText">Progress: 0/35 (0%)</div>
+            
+            <div class="question-status">
+                <div class="status-item"><span class="status-dot answered"></span> Terjawab</div>
+                <div class="status-item"><span class="status-dot unanswered"></span> Belum dijawab</div>
+            </div>
+            
+            <!-- Bagian A: Pilihan Ganda -->
+            <div class="section">
+                <h2 class="section-title">Bagian A: Pilihan Ganda (30 Soal)</h2>
+                <p class="instructions">Pilihlah jawaban yang paling tepat dengan memberikan tanda pada salah satu huruf A, B, C, D, atau E!</p>
+                
+                <div id="multipleChoiceQuestions">
+                    <!-- Soal akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Bagian B: Uraian -->
+            <div class="section">
+                <h2 class="section-title">Bagian B: Uraian (5 Soal)</h2>
+                <p class="instructions">Jawablah soal-soal berikut dengan jelas dan lengkap!</p>
+                
+                <div id="essayQuestions">
+                    <!-- Soal uraian akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="saveAndExit()">Simpan & Keluar</button>
+                <button class="btn btn-primary" onclick="submitExam()">Kirim Jawaban</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data soal pilihan ganda
+        const multipleChoiceQuestions = [
+            {
+                id: 1,
+                question: "Bentuk sederhana dari \( \\frac{2^5 \\times 2^3}{2^2} \) adalah ...",
+                options: [
+                    "A. \( 2^4 \)",
+                    "B. \( 2^5 \)",
+                    "C. \( 2^6 \)",
+                    "D. \( 2^7 \)",
+                    "E. \( 2^8 \)"
+                ],
+                correctAnswer: 2 // Index dari jawaban benar (0-based)
+            },
+            {
+                id: 2,
+                question: "Nilai dari \( (3^4)^2 \) sama dengan ...",
+                options: [
+                    "A. \( 3^2 \)",
+                    "B. \( 3^6 \)",
+                    "C. \( 3^8 \)",
+                    "D. \( 3^{16} \)",
+                    "E. \( 9^8 \)"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 3,
+                question: "Jika \( a^m \\cdot a^n = a^{12} \) dan \( \\frac{a^m}{a^n} = a^4 \), maka nilai \( m \) dan \( n \) berturut-turut adalah ...",
+                options: [
+                    "A. 8 dan 4",
+                    "B. 6 dan 2",
+                    "C. 10 dan 2",
+                    "D. 8 dan 2",
+                    "E. 6 dan 4"
+                ],
+                correctAnswer: 0
+            },
+            // ... tambahkan 27 soal lainnya sesuai dengan soal yang sudah dibuat
+        ];
+
+        // Data soal uraian
+        const essayQuestions = [
+            {
+                id: 31,
+                question: "Sebuah fungsi eksponensial \( f(x) = 3 \\cdot 2^x \) digunakan untuk memodelkan pertumbuhan bakteri.<br>a. Berapa jumlah bakteri setelah 4 jam jika awalnya ada 3 bakteri?<br>b. Setelah berapa jam jumlah bakteri mencapai 192?"
+            },
+            {
+                id: 32,
+                question: "Diketahui barisan aritmetika dengan suku ke-2 adalah 11 dan suku ke-5 adalah 23.<br>a. Tentukan suku pertama dan beda barisan tersebut.<br>b. Tentukan jumlah 20 suku pertama deret aritmetika yang sesuai."
+            },
+            {
+                id: 33,
+                question: "Sebuah bola dijatuhkan dari ketinggian 10 meter. Setiap kali memantul, bola mencapai ketinggian \( \\frac{2}{3} \) dari ketinggian sebelumnya. Tentukan panjang lintasan bola sampai berhenti."
+            },
+            {
+                id: 34,
+                question: "Sederhanakan bentuk berikut:<br>a. \( \\left( \\frac{8x^5 y^{-4}}{16y^{-\\frac{1}{4}}} \\right)^{\\frac{1}{2}} \)<br>b. Rasionalkan: \( \\frac{5}{\\sqrt{7} - \\sqrt{3}} \)"
+            },
+            {
+                id: 35,
+                question: "Pak Rudi meminjam uang sebesar Rp5.000.000,00 dengan bunga majemuk 6% per tahun. Jika ia ingin melunasi pinjaman tersebut dalam 3 tahun, berapa besar angsuran yang harus dibayar setiap tahun jika angsuran pertama dibayar pada akhir tahun pertama? (asumsi: angsuran tetap per tahun)"
+            }
+        ];
+
+        // Data jawaban pengguna
+        let userAnswers = {
+            multipleChoice: {},
+            essay: {},
+            userInfo: {},
+            startTime: null,
+            endTime: null
+        };
+
+        // Timer variabel
+        let examTimer;
+        let timeLeft = 120 * 60; // 120 menit dalam detik
+
+        // Fungsi untuk menampilkan soal pilihan ganda
+        function renderMultipleChoiceQuestions() {
+            const container = document.getElementById('multipleChoiceQuestions');
+            container.innerHTML = '';
+            
+            multipleChoiceQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                let optionsHtml = '';
+                q.options.forEach((option, optIndex) => {
+                    const isChecked = userAnswers.multipleChoice[q.id] === optIndex ? 'checked' : '';
+                    optionsHtml += `
+                        <div class="option">
+                            <input type="radio" name="q${q.id}" id="q${q.id}opt${optIndex}" 
+                                   value="${optIndex}" ${isChecked} onchange="saveAnswer(${q.id}, ${optIndex}, 'multipleChoice')">
+                            <label for="q${q.id}opt${optIndex}">${option}</label>
+                        </div>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">${q.id}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHtml}</div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Fungsi untuk menampilkan soal uraian
+        function renderEssayQuestions() {
+            const container = document.getElementById('essayQuestions');
+            container.innerHTML = '';
+            
+            essayQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'essay-question';
+                
+                const answerText = userAnswers.essay[q.id] || '';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">${q.id}</div>
+                    <div class="question-text">${q.question}</div>
+                    <textarea class="essay-textarea" id="essay${q.id}" 
+                              placeholder="Tulis jawaban Anda di sini..." 
+                              oninput="saveEssayAnswer(${q.id}, this.value)">${answerText}</textarea>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Fungsi untuk menyimpan jawaban pilihan ganda
+        function saveAnswer(questionId, answerIndex, type) {
+            userAnswers[type][questionId] = answerIndex;
+            updateProgress();
+            // Simpan ke localStorage
+            localStorage.setItem('mathExamAnswers', JSON.stringify(userAnswers));
+        }
+
+        // Fungsi untuk menyimpan jawaban uraian
+        function saveEssayAnswer(questionId, answerText) {
+            userAnswers.essay[questionId] = answerText;
+            updateProgress();
+            // Simpan ke localStorage
+            localStorage.setItem('mathExamAnswers', JSON.stringify(userAnswers));
+        }
+
+        // Fungsi untuk memperbarui progress
+        function updateProgress() {
+            const totalQuestions = multipleChoiceQuestions.length + essayQuestions.length;
+            let answeredCount = 0;
+            
+            // Hitung jawaban pilihan ganda yang sudah diisi
+            answeredCount += Object.keys(userAnswers.multipleChoice).length;
+            
+            // Hitung jawaban uraian yang sudah diisi (tidak kosong)
+            Object.values(userAnswers.essay).forEach(answer => {
+                if (answer && answer.trim() !== '') {
+                    answeredCount++;
+                }
+            });
+            
+            const progressPercentage = (answeredCount / totalQuestions) * 100;
+            
+            document.getElementById('progress').style.width = `${progressPercentage}%`;
+            document.getElementById('progressText').textContent = 
+                `Progress: ${answeredCount}/${totalQuestions} (${Math.round(progressPercentage)}%)`;
+        }
+
+        // Fungsi untuk login dengan Google
+        function onSignIn(googleUser) {
+            const profile = googleUser.getBasicProfile();
+            
+            userAnswers.userInfo = {
+                name: profile.getName(),
+                email: profile.getEmail(),
+                imageUrl: profile.getImageUrl(),
+                id: profile.getId()
+            };
+            
+            // Simpan waktu mulai
+            userAnswers.startTime = new Date().toISOString();
+            
+            // Tampilkan informasi pengguna
+            document.getElementById('userName').textContent = profile.getName();
+            document.getElementById('userEmail').textContent = profile.getEmail();
+            document.getElementById('userAvatar').src = profile.getImageUrl();
+            
+            // Sembunyikan halaman login, tampilkan halaman ujian
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('examPage').style.display = 'block';
+            
+            // Render soal
+            renderMultipleChoiceQuestions();
+            renderEssayQuestions();
+            
+            // Mulai timer
+            startTimer();
+            
+            // Muat jawaban yang tersimpan sebelumnya
+            loadSavedAnswers();
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Fungsi untuk memuat jawaban yang tersimpan
+        function loadSavedAnswers() {
+            const savedAnswers = localStorage.getItem('mathExamAnswers');
+            if (savedAnswers) {
+                const parsedAnswers = JSON.parse(savedAnswers);
+                
+                // Periksa apakah jawaban tersimpan untuk pengguna yang sama
+                if (parsedAnswers.userInfo && parsedAnswers.userInfo.id === userAnswers.userInfo.id) {
+                    userAnswers.multipleChoice = parsedAnswers.multipleChoice || {};
+                    userAnswers.essay = parsedAnswers.essay || {};
+                    
+                    // Render ulang soal dengan jawaban yang tersimpan
+                    renderMultipleChoiceQuestions();
+                    renderEssayQuestions();
+                }
+            }
+        }
+
+        // Fungsi untuk memulai timer
+        function startTimer() {
+            updateTimerDisplay();
+            
+            examTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(examTimer);
+                    alert("Waktu telah habis! Jawaban Anda akan dikirimkan otomatis.");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // Fungsi untuk memperbarui tampilan timer
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer').textContent = 
+                `Waktu: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Fungsi untuk menyimpan dan keluar
+        function saveAndExit() {
+            userAnswers.endTime = new Date().toISOString();
+            localStorage.setItem('mathExamAnswers', JSON.stringify(userAnswers));
+            
+            // Kirim data ke Google Sheet (simulasi)
+            sendToGoogleSheets();
+            
+            alert("Jawaban Anda telah disimpan. Anda dapat melanjutkan nanti.");
+            
+            // Sign out dari Google
+            const auth2 = gapi.auth2.getAuthInstance();
+            auth2.signOut().then(() => {
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('examPage').style.display = 'none';
+            });
+        }
+
+        // Fungsi untuk mengirim jawaban
+        function submitExam() {
+            userAnswers.endTime = new Date().toISOString();
+            
+            // Validasi: pastikan semua soal dijawab
+            const totalQuestions = multipleChoiceQuestions.length + essayQuestions.length;
+            let answeredCount = Object.keys(userAnswers.multipleChoice).length;
+            
+            Object.values(userAnswers.essay).forEach(answer => {
+                if (answer && answer.trim() !== '') {
+                    answeredCount++;
+                }
+            });
+            
+            if (answeredCount < totalQuestions) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari ${totalQuestions} soal. Apakah Anda yakin ingin mengirim?`);
+                if (!confirmSubmit) {
+                    return;
+                }
+            }
+            
+            // Kirim ke Google Sheets
+            sendToGoogleSheets();
+            
+            // Hapus data dari localStorage
+            localStorage.removeItem('mathExamAnswers');
+            
+            // Tampilkan pesan konfirmasi
+            alert("Jawaban Anda telah berhasil dikirim. Terima kasih!");
+            
+            // Sign out dari Google
+            const auth2 = gapi.auth2.getAuthInstance();
+            auth2.signOut().then(() => {
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('examPage').style.display = 'none';
+            });
+        }
+
+        // Fungsi untuk mengirim data ke Google Sheets
+        function sendToGoogleSheets() {
+            // URL Google Apps Script Web App (ganti dengan URL Anda)
+            const scriptURL = 'https://script.google.com/macros/s/AKfycby.../exec';
+            
+            // Format data untuk dikirim
+            const formData = new FormData();
+            formData.append('userInfo', JSON.stringify(userAnswers.userInfo));
+            formData.append('multipleChoice', JSON.stringify(userAnswers.multipleChoice));
+            formData.append('essay', JSON.stringify(userAnswers.essay));
+            formData.append('startTime', userAnswers.startTime);
+            formData.append('endTime', userAnswers.endTime);
+            
+            // Kirim data (menggunakan fetch)
+            fetch(scriptURL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Data berhasil dikirim ke Google Sheets');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Simpan data ke localStorage jika gagal mengirim
+                localStorage.setItem('mathExamBackup', JSON.stringify(userAnswers));
+            });
+        }
+
+        // Inisialisasi Google Sign-In
+        function initGoogleSignIn() {
+            gapi.load('auth2', function() {
+                gapi.auth2.init({
+                    client_id: 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+                    // Ganti YOUR_GOOGLE_CLIENT_ID dengan Client ID Anda
+                });
+            });
+        }
+
+        // Panggil inisialisasi saat halaman dimuat
+        window.onload = initGoogleSignIn;
+    </script>
+
+    <!-- Google Platform Library -->
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+</body>
+</html>
